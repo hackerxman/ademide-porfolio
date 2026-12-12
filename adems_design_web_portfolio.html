@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adems. — Design &amp; Web Portfolio</title>
+  <!-- Google Fonts: Plus Jakarta Sans (Headings), Inter (Body), JetBrains Mono (Metadata & Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* =========================================================================
+       DYNAMIC THEME & ACCENT DESIGN TOKENS
+       ========================================================================= */
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-muted: #F3F2EE;
+      --fg: #111827;
+      --muted: #525866;
+      --border: #E5E7EB;
+      --accent: #10B981;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --accent-fg: #FFFFFF;
+    }
+
+    html.dark {
+      --bg: #0B0F19;
+      --surface: #111827;
+      --surface-muted: #182132;
+      --fg: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #1E293B;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .studio-surface {
+      background-color: var(--surface);
+      border-color: var(--border);
+    }
+
+    .studio-muted-surface {
+      background-color: var(--surface-muted);
+      border-color: var(--border);
+    }
+
+    .studio-border {
+      border-color: var(--border);
+    }
+
+    .studio-muted-text {
+      color: var(--muted);
+    }
+
+    .accent-bg {
+      background-color: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .accent-pill {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    /* Project Card Lift & Hover Micro-Interactions */
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.12);
+    }
+    html.dark .project-card:hover {
+      box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    .project-card:hover .artwork-zoom {
+      transform: scale(1.035);
+    }
+    .artwork-zoom {
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Swatch Ring Indicator */
+    .swatch-btn {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .swatch-btn:hover {
+      transform: scale(1.12);
+    }
+    .swatch-btn.active-swatch {
+      box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg);
+    }
+
+    /* Smooth Entrance Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- =======================================================================
+       STICKY GLASSMORPHISM NAVBAR + THEME & ACCENT CONTROLS
+       ======================================================================= -->
+  <header class="sticky top-0 z-40 w-full border-b studio-border bg-[var(--bg)]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#top" class="font-display text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-0.5 focus:outline-none">
+        <span>Adems</span><span class="accent-text">.</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-medium studio-muted-text">
+        <a href="#work" class="hover:text-[var(--fg)] transition-colors">Work</a>
+        <a href="#capabilities" class="hover:text-[var(--fg)] transition-colors">What I Do</a>
+        <a href="#process" class="hover:text-[var(--fg)] transition-colors">How I Work</a>
+        <a href="#contact" class="hover:text-[var(--fg)] transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Studio Control Bar -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- 3 Dynamic Accent Color Swatches -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border studio-border studio-surface" role="group" aria-label="Accent color selector">
+          <button type="button" data-accent="#10B981" data-accent-soft="rgba(16, 185, 129, 0.12)" aria-label="Emerald Accent"
+            class="swatch-btn active-swatch w-3.5 h-3.5 rounded-full bg-[#10B981] cursor-pointer"></button>
+          <button type="button" data-accent="#4F46E5" data-accent-soft="rgba(79, 70, 229, 0.12)" aria-label="Electric Indigo Accent"
+            class="swatch-btn w-3.5 h-3.5 rounded-full bg-[#4F46E5] cursor-pointer"></button>
+          <button type="button" data-accent="#D97706" data-accent-soft="rgba(217, 119, 6, 0.12)" aria-label="Warm Amber Accent"
+            class="swatch-btn w-3.5 h-3.5 rounded-full bg-[#D97706] cursor-pointer"></button>
+        </div>
+
+        <!-- Light / Dark Mode Toggle -->
+        <button id="themeToggleBtn" type="button" aria-label="Toggle Light or Dark Theme"
+          class="p-2 rounded-xl border studio-border studio-surface hover:border-[var(--accent)] transition-colors cursor-pointer">
+          <!-- Sun Icon (shown in Dark Mode) -->
+          <svg id="sunIcon" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in Light Mode) -->
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- + Add Project Trigger -->
+        <button id="openAddProjectBtn" type="button"
+          class="accent-bg px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold tracking-tight hover:opacity-90 transition-opacity cursor-pointer flex items-center gap-1.5 shadow-sm">
+          <span class="text-base leading-none">+</span>
+          <span>Add Project</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu"
+          class="md:hidden p-2 rounded-xl border studio-border studio-surface">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenuPanel" class="hidden md:hidden border-t studio-border bg-[var(--bg)] px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#work" class="block py-2 studio-muted-text hover:text-[var(--fg)]">Work</a>
+      <a href="#capabilities" class="block py-2 studio-muted-text hover:text-[var(--fg)]">What I Do</a>
+      <a href="#process" class="block py-2 studio-muted-text hover:text-[var(--fg)]">How I Work</a>
+      <a href="#contact" class="block py-2 studio-muted-text hover:text-[var(--fg)]">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- =====================================================================
+         1. HERO SECTION
+         ===================================================================== -->
+    <section class="pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="max-w-4xl space-y-7">
+        <!-- Availability Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full accent-pill font-mono text-xs font-medium">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: var(--accent);"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2" style="background-color: var(--accent);"></span>
+          </span>
+          <span>Available for freelance &amp; collaborations</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-[1.07]">
+          Hi, I'm Adems. I design clean visuals and build smart tools that save time.
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-base sm:text-xl leading-relaxed studio-muted-text max-w-2xl">
+          From bold promotional flyers, 3D Autodesk Revit models, and 4K photo edits to automated email workflows and online stores—I like turning rough ideas into things that look good and actually work.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#work"
+            class="accent-bg px-6 py-3.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+            <span>See My Work</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </a>
+          <a href="#contact"
+            class="px-6 py-3.5 rounded-xl border studio-border studio-surface text-sm font-semibold hover:border-[var(--accent)] transition-colors">
+            Say Hello
+          </a>
+        </div>
+      </div>
+
+      <!-- Compact Focus & Discipline Strip -->
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 rounded-2xl border studio-border studio-surface divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] overflow-hidden">
+        <div class="p-5 sm:p-6 flex items-start gap-4">
+          <div class="w-9 h-9 rounded-xl accent-pill flex items-center justify-center shrink-0 font-mono text-xs font-bold">01</div>
+          <div>
+            <h2 class="font-display text-sm font-bold">Design, Revit &amp; Visuals</h2>
+            <p class="text-xs studio-muted-text mt-1 leading-relaxed">Promotional flyers, Autodesk Revit 3D models &amp; plans, 4K photo retouching &amp; CapCut edits.</p>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6 flex items-start gap-4">
+          <div class="w-9 h-9 rounded-xl accent-pill flex items-center justify-center shrink-0 font-mono text-xs font-bold">02</div>
+          <div>
+            <h2 class="font-display text-sm font-bold">Websites &amp; Stores</h2>
+            <p class="text-xs studio-muted-text mt-1 leading-relaxed">Clean Figma layouts, responsive web pages &amp; smooth Shopify setups.</p>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6 flex items-start gap-4">
+          <div class="w-9 h-9 rounded-xl accent-pill flex items-center justify-center shrink-0 font-mono text-xs font-bold">03</div>
+          <div>
+            <h2 class="font-display text-sm font-bold">Helpful Automations</h2>
+            <p class="text-xs studio-muted-text mt-1 leading-relaxed">Smart inbox reply workflows &amp; lightweight tools that cut busywork.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. SELECTED WORK (FILTERABLE GRID + CASE STUDY MODAL)
+         ===================================================================== -->
+    <section id="work" class="reveal py-16 border-t studio-border space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-2">
+          <div class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">Selected Work</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Things I've Designed &amp; Built</h2>
+        </div>
+
+        <!-- Category Filter Tabs with Dynamic Counts -->
+        <div id="filterTabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Portfolio Cards Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. DUAL-TRACK CAPABILITIES & STACK (BENTO GRID)
+         ===================================================================== -->
+    <section id="capabilities" class="reveal py-16 border-t studio-border space-y-10">
+      <div class="max-w-2xl space-y-2">
+        <div class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">What I Do</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Design &amp; Practical Tech, Side by Side</h2>
+        <p class="text-sm sm:text-base studio-muted-text">
+          I enjoy both sides of making things: shaping how a brand looks on screen or in print, and building simple tools that keep day-to-day work moving.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Track 01: Design & Visuals -->
+        <div class="rounded-2xl border studio-border studio-surface p-7 sm:p-9 flex flex-col justify-between space-y-8">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full accent-pill font-semibold">01 / Visuals</span>
+              <svg class="w-5 h-5 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2 2l7.586 7.586"></path>
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold tracking-tight">Design &amp; Visuals</h3>
+            <p class="text-sm studio-muted-text leading-relaxed">
+              Clear, eye-catching graphics, spatial models, and edits made to stand out on screens, printed flyers, and presentation sheets.
+            </p>
+            <ul class="space-y-3.5 pt-2 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full accent-pill flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">&#10003;</span>
+                <span><strong>Autodesk Revit &amp; 3D BIM Modeling</strong> — Clean floor plans, elevations, structural sections, and 3D exterior massing models for residential and commercial concepts.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full accent-pill flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">&#10003;</span>
+                <span><strong>Promotional &amp; Event Flyers</strong> — Print-ready layouts and social graphics with clean hierarchy that people can read at a glance.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full accent-pill flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">&#10003;</span>
+                <span><strong>Figma UI &amp; 4K Media Edits</strong> — Practical web layouts, crisp 4K color grading, and well-paced CapCut edits.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t studio-border flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-lg studio-muted-surface border studio-border">Autodesk Revit</span>
+            <span class="px-2.5 py-1 rounded-lg studio-muted-surface border studio-border">Figma</span>
+            <span class="px-2.5 py-1 rounded-lg studio-muted-surface border studio-border">Flyer &amp; Print Design</span>
+            <span class="px-2.5 py-1 rounded-lg studio-muted-surface border studio-border">CapCut</span>
+            <span class="px-2.5 py-1 rounded-lg studio-muted-surface border studio-border">Color Grading</span>
+          </div>
+        </div>
+
+        <!-- Track 02: Web & Automation -->
+        <div class="rounded-2xl border studio-border studio-surface p-7 sm:p-9 flex flex-col justify-between space-y-8">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full accent-pill font-semibold">02 / Build</span>
+              <svg class="w-5 h-5 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold tracking-tight">Web &amp; Automation</h3>
+            <p class="text-sm studio-muted-text leading-relaxed">
+              Fast websites, online stores, and smart workflows that take repetitive tasks off your plate.
+            </p>
+            <ul class="space-y-3.5 pt-2 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full accent-pill flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">&#10003;</span>
+                <span><strong>Clean Responsive Websites</strong> — Fast, mobile-friendly pages built with modern HTML, CSS, and JavaScript.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full accent-pill flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">&#10003;</span>
+                <span><strong>Shopify Storefronts</strong> — Well-organized product pages, clear navigation, and smooth checkout setups.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full accent-pill flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">&#10003;</span>
+                <span><strong>AI Inbox Automation &amp; Web Tools</strong> — Custom email reply workflows and lightweight browser utilities managed cleanly on GitHub.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t studio-border flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-lg studio-muted-surface border studio-border">HTML / CSS / JS</span>
+            <span class="px-2.5 py-1 rounded-lg studio-muted-surface border studio-border">Shopify</span>
+            <span class="px-2.5 py-1 rounded-lg studio-muted-surface border studio-border">AI Workflows</span>
+            <span class="px-2.5 py-1 rounded-lg studio-muted-surface border studio-border">APIs</span>
+            <span class="px-2.5 py-1 rounded-lg studio-muted-surface border studio-border">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SIMPLE 3-STEP PROCESS
+         ===================================================================== -->
+    <section id="process" class="reveal py-16 border-t studio-border space-y-10">
+      <div class="max-w-2xl space-y-2">
+        <div class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">How I Work</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Straightforward From Start to Finish</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border studio-border studio-surface p-7 space-y-4">
+          <div class="font-mono text-xs font-bold accent-text tracking-wider">01 / Talk it through</div>
+          <h3 class="font-display text-xl font-bold">Get clear on the goal</h3>
+          <p class="text-sm studio-muted-text leading-relaxed">
+            We align on what you need, who it's for, and what success looks like—no unnecessary fluff.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border studio-border studio-surface p-7 space-y-4">
+          <div class="font-mono text-xs font-bold accent-text tracking-wider">02 / Build an early draft</div>
+          <h3 class="font-display text-xl font-bold">Make something real fast</h3>
+          <p class="text-sm studio-muted-text leading-relaxed">
+            I put together a working visual or prototype quickly so you can see it and tweak details early.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border studio-border studio-surface p-7 space-y-4">
+          <div class="font-mono text-xs font-bold accent-text tracking-wider">03 / Refine &amp; deliver</div>
+          <h3 class="font-display text-xl font-bold">Polish every detail</h3>
+          <p class="text-sm studio-muted-text leading-relaxed">
+            Every font size, spacing detail, and edge case gets double-checked before we launch.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CONTACT SECTION & MINIMAL FOOTER
+         ===================================================================== -->
+    <section id="contact" class="reveal py-16 border-t studio-border">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Contact Info -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-2">
+            <div class="font-mono text-xs uppercase tracking-widest accent-text font-semibold">Say Hello</div>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Got a project in mind? Let's talk.</h2>
+            <p class="text-sm sm:text-base studio-muted-text leading-relaxed pt-1">
+              Whether you need a sharp flyer, a clean website, or an automation that takes repetitive work off your plate, drop me a message.
+            </p>
+          </div>
+
+          <!-- Copy Email Card -->
+          <div class="rounded-2xl border studio-border studio-surface p-5 space-y-3">
+            <div class="font-mono text-[11px] uppercase tracking-wider studio-muted-text">Email Me Directly</div>
+            <div class="flex items-center justify-between gap-3">
+              <span id="studioEmailText" class="font-mono text-xs sm:text-sm font-semibold truncate">victordayoademide1@gmail.com</span>
+              <button id="copyEmailBtn" type="button"
+                class="shrink-0 px-3.5 py-2 rounded-xl border studio-border studio-muted-surface hover:border-[var(--accent)] font-mono text-xs font-medium transition-colors cursor-pointer">
+                Copy Email
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 font-mono text-xs studio-muted-text">
+            <span>Based in Lagos • Working with clients anywhere</span>
+          </div>
+        </div>
+
+        <!-- Right Interactive Inquiry Form -->
+        <div class="lg:col-span-7 rounded-2xl border studio-border studio-surface p-6 sm:p-8">
+          <form id="contactForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="senderName" class="block font-mono text-xs uppercase studio-muted-text mb-1.5">Name</label>
+                <input id="senderName" type="text" required placeholder="Your name"
+                  class="w-full rounded-xl border studio-border bg-[var(--bg)] px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)] transition-colors" />
+              </div>
+              <div>
+                <label for="senderEmail" class="block font-mono text-xs uppercase studio-muted-text mb-1.5">Email</label>
+                <input id="senderEmail" type="email" required placeholder="you@example.com"
+                  class="w-full rounded-xl border studio-border bg-[var(--bg)] px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)] transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="projectType" class="block font-mono text-xs uppercase studio-muted-text mb-1.5">What are you building?</label>
+              <select id="projectType"
+                class="w-full rounded-xl border studio-border bg-[var(--bg)] px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)] transition-colors">
+                <option value="Flyers, Graphics & Photo/Video Edits">Flyers, Graphics &amp; Photo/Video Edits</option>
+                <option value="Autodesk Revit 3D Model or Floor Plan">Autodesk Revit 3D Model or Floor Plan</option>
+                <option value="Website or Shopify Store">Website or Shopify Store</option>
+                <option value="Email or Workflow Automation">Email or Workflow Automation</option>
+                <option value="A bit of both / Something else">A bit of both / Something else</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="projectMessage" class="block font-mono text-xs uppercase studio-muted-text mb-1.5">Message</label>
+              <textarea id="projectMessage" rows="4" required placeholder="Tell me a little about what you're working on and when you'd like to launch..."
+                class="w-full rounded-xl border studio-border bg-[var(--bg)] p-4 text-sm leading-relaxed focus:outline-none focus:border-[var(--accent)] transition-colors"></textarea>
+            </div>
+
+            <button type="submit"
+              class="accent-bg w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer shadow-sm">
+              Send Message &rarr;
+            </button>
+          </form>
+
+          <!-- Instant Confirmation State -->
+          <div id="contactSuccessState" class="hidden py-8 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl accent-pill mx-auto flex items-center justify-center text-xl font-bold">&#10003;</div>
+            <h3 class="font-display text-2xl font-bold">Thanks for reaching out, <span id="confirmedSenderName">friend</span>!</h3>
+            <p class="text-sm studio-muted-text max-w-md mx-auto leading-relaxed">
+              I've got your note about <strong id="confirmedProjectType" class="text-[var(--fg)]"></strong> and will reply soon.
+            </p>
+            <div class="pt-2">
+              <button id="resetContactFormBtn" type="button"
+                class="px-5 py-2.5 rounded-xl border studio-border studio-muted-surface text-xs font-mono uppercase hover:border-[var(--accent)] transition-colors cursor-pointer">
+                Send Another Note
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal Footer -->
+      <footer class="mt-16 pt-8 border-t studio-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono studio-muted-text">
+        <div>&copy; 2026 Adems.</div>
+        <a href="#top" class="hover:text-[var(--fg)] transition-colors flex items-center gap-1.5">
+          <span>Back to top</span>
+          <span>&uarr;</span>
+        </a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       CASE STUDY DETAIL MODAL (FIRST-PERSON: THE BRIEF, WHAT I DID, THE RESULT)
+       ======================================================================= -->
+  <div id="caseStudyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border studio-border studio-surface shadow-2xl">
+      <!-- Top Artwork Preview -->
+      <div id="modalArtworkBanner" class="aspect-[16/10] w-full relative overflow-hidden border-b studio-border"></div>
+
+      <!-- Quick Image Swap Bar inside Modal -->
+      <div class="px-6 sm:px-8 py-3 border-b studio-border studio-muted-surface flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-mono studio-muted-text">Want to show your own exported file here?</span>
+        <div class="flex items-center gap-2">
+          <label for="modalImageUploadInput"
+            class="px-3 py-1.5 rounded-lg border studio-border studio-surface hover:border-[var(--accent)] font-mono font-medium cursor-pointer transition-colors">
+            Upload Image
+          </label>
+          <input id="modalImageUploadInput" type="file" accept="image/*" class="hidden" />
+          <button id="toggleModalUrlInputBtn" type="button"
+            class="px-3 py-1.5 rounded-lg border studio-border studio-surface hover:border-[var(--accent)] font-mono font-medium cursor-pointer transition-colors">
+            Paste URL
+          </button>
+          <button id="resetModalImageBtn" type="button"
+            class="hidden px-2.5 py-1.5 rounded-lg border studio-border studio-surface hover:border-red-400 font-mono text-[11px] studio-muted-text cursor-pointer">
+            Reset
+          </button>
+        </div>
+        <div id="modalUrlRow" class="hidden w-full pt-2 flex items-center gap-2">
+          <input id="modalImageUrlField" type="url" placeholder="https://example.com/my-flyer.png"
+            class="flex-1 rounded-lg border studio-border bg-[var(--bg)] px-3 py-1.5 text-xs focus:outline-none focus:border-[var(--accent)]" />
+          <button id="applyModalUrlBtn" type="button"
+            class="accent-bg px-3 py-1.5 rounded-lg font-mono text-xs font-semibold cursor-pointer">
+            Apply
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2.5 font-mono text-xs">
+              <span id="modalCategory" class="px-2.5 py-0.5 rounded-full accent-pill font-semibold"></span>
+              <span id="modalYear" class="studio-muted-text"></span>
+            </div>
+            <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight"></h3>
+          </div>
+          <button id="closeCaseStudyBtn" type="button" aria-label="Close Case Study"
+            class="p-2 rounded-xl border studio-border studio-muted-surface hover:border-[var(--accent)] font-mono text-xs cursor-pointer">
+            ESC
+          </button>
+        </div>
+
+        <div class="space-y-4 text-sm leading-relaxed">
+          <div class="p-4 rounded-xl studio-muted-surface border studio-border">
+            <h4 class="font-mono text-xs uppercase tracking-wider accent-text font-semibold mb-1.5">The Brief</h4>
+            <p id="modalBrief" class="text-sm leading-relaxed"></p>
+          </div>
+
+          <div class="p-4 rounded-xl studio-muted-surface border studio-border">
+            <h4 class="font-mono text-xs uppercase tracking-wider accent-text font-semibold mb-1.5">What I Did</h4>
+            <p id="modalWhatIDid" class="text-sm leading-relaxed"></p>
+          </div>
+
+          <div class="p-4 rounded-xl accent-pill space-y-1.5">
+            <h4 class="font-mono text-xs uppercase tracking-wider font-bold">The Result</h4>
+            <p id="modalResult" class="text-sm font-medium text-[var(--fg)] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t studio-border flex flex-wrap items-center justify-between gap-3">
+          <div id="modalTools" class="flex flex-wrap gap-1.5 font-mono text-xs"></div>
+          <button id="modalInquireBtn" type="button"
+            class="accent-bg px-4 py-2 rounded-xl text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+            Ask About Something Similar &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       "+ ADD PROJECT" LIVE MODAL FORM
+       ======================================================================= -->
+  <div id="addProjectModal" role="dialog" aria-modal="true" aria-labelledby="addProjectModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border studio-border studio-surface p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between pb-3 border-b studio-border">
+        <div>
+          <h3 id="addProjectModalTitle" class="font-display text-xl font-extrabold">Add a Project</h3>
+          <p class="text-xs studio-muted-text mt-0.5">Drop a new card straight into your work grid.</p>
+        </div>
+        <button id="closeAddProjectBtn" type="button" aria-label="Close Add Project Modal"
+          class="p-2 rounded-xl border studio-border studio-muted-surface font-mono text-xs cursor-pointer">
+          ESC
+        </button>
+      </div>
+
+      <form id="addProjectForm" class="space-y-4">
+        <div>
+          <label for="newProjTitle" class="block font-mono text-xs uppercase studio-muted-text mb-1">Project Title</label>
+          <input id="newProjTitle" type="text" required placeholder="e.g., Weekend Pop-Up Event Poster"
+            class="w-full rounded-xl border studio-border bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[var(--accent)]" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newProjCategory" class="block font-mono text-xs uppercase studio-muted-text mb-1">Category</label>
+            <select id="newProjCategory"
+              class="w-full rounded-xl border studio-border bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[var(--accent)]">
+              <option value="Design & Visuals">Design &amp; Visuals</option>
+              <option value="Web & Automation">Web &amp; Automation</option>
+            </select>
+          </div>
+          <div>
+            <label for="newProjYear" class="block font-mono text-xs uppercase studio-muted-text mb-1">Year</label>
+            <input id="newProjYear" type="text" value="2026" required
+              class="w-full rounded-xl border studio-border bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[var(--accent)]" />
+          </div>
+        </div>
+
+        <div>
+          <label for="newProjArtStyle" class="block font-mono text-xs uppercase studio-muted-text mb-1">Card Artwork Style (when no image uploaded)</label>
+          <select id="newProjArtStyle"
+            class="w-full rounded-xl border studio-border bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[var(--accent)]">
+            <option value="auto">Match Category Automatically</option>
+            <option value="revit-bim">Revit / Architectural 3D &amp; Floor Plan</option>
+            <option value="bull-exchange">Promotional Flyer / Brand Graphic</option>
+            <option value="civic-suite">Print Poster / Editorial Sheet</option>
+            <option value="ecommerce-ux">Storefront / UI Layout</option>
+            <option value="dev-tooling">Web Tool / Code Preview</option>
+          </select>
+        </div>
+
+        <!-- Optional Image Upload or URL for New Project -->
+        <div class="space-y-2">
+          <label class="block font-mono text-xs uppercase studio-muted-text">Cover Image (Optional)</label>
+          <div id="newProjDropzone"
+            class="rounded-xl border border-dashed studio-border bg-[var(--bg)] p-3.5 text-center space-y-2 hover:border-[var(--accent)] transition-colors">
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+              <label for="newProjFileInput"
+                class="px-3 py-1.5 rounded-lg border studio-border studio-surface font-mono font-medium cursor-pointer hover:border-[var(--accent)]">
+                Choose File / Drop Image
+              </label>
+              <input id="newProjFileInput" type="file" accept="image/*" class="hidden" />
+              <span class="studio-muted-text">or paste URL below</span>
+            </div>
+            <input id="newProjImageUrl" type="url" placeholder="https://example.com/preview.jpg"
+              class="w-full rounded-lg border studio-border studio-surface px-3 py-1.5 text-xs focus:outline-none focus:border-[var(--accent)]" />
+            <div id="newProjPreviewWrap" class="hidden pt-1 relative">
+              <img id="newProjPreviewImg" alt="New project preview" class="w-full h-28 object-cover rounded-lg border studio-border" />
+              <button id="clearNewProjImgBtn" type="button"
+                class="mt-1.5 text-[11px] font-mono underline studio-muted-text hover:text-[var(--fg)] cursor-pointer">
+                Remove selected image
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="newProjSummary" class="block font-mono text-xs uppercase studio-muted-text mb-1">Short Description</label>
+          <textarea id="newProjSummary" rows="3" required placeholder="Explain what you made and how it helped in 1–2 plain sentences..."
+            class="w-full rounded-xl border studio-border bg-[var(--bg)] p-3.5 text-sm leading-relaxed focus:outline-none focus:border-[var(--accent)]"></textarea>
+        </div>
+
+        <div>
+          <label for="newProjTools" class="block font-mono text-xs uppercase studio-muted-text mb-1">Tools Used (comma-separated)</label>
+          <input id="newProjTools" type="text" required placeholder="Figma, Graphic Design"
+            class="w-full rounded-xl border studio-border bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[var(--accent)]" />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button id="cancelAddProjectBtn" type="button"
+            class="px-4 py-2.5 rounded-xl border studio-border studio-muted-surface text-xs font-mono uppercase cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit"
+            class="accent-bg px-5 py-2.5 rounded-xl text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+            Add to Grid
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       TOAST NOTIFICATION
+       ======================================================================= -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-xl border studio-border studio-surface shadow-lg font-mono text-xs flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
+      <span id="toastMessage">Action completed</span>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       INTERACTIVE PORTFOLIO LOGIC
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------------------
+         1. HIGH-CRAFT ART-DIRECTED MOCKUPS & CUSTOM IMAGE RENDERING
+         --------------------------------------------------------------------- */
+      function renderProjectArtwork(proj, interactiveSlider) {
+        if (proj.customImage) {
+          return `
+            <div class="w-full h-full relative bg-neutral-950 overflow-hidden">
+              <img src="${proj.customImage}" alt="${proj.title}"
+                class="w-full h-full object-cover artwork-zoom"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/18181b/f8fafc?text=Image+Preview';" />
+            </div>`;
+        }
+
+        switch (proj.artKey) {
+          case 'revit-bim':
+            return `
+              <div class="w-full h-full bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E2E8F0] dark:from-[#0A0F1C] dark:via-[#111827] dark:to-[#080C17] relative flex items-center justify-center p-4 sm:p-5 overflow-hidden select-none">
+                <!-- Architectural Drafting Blueprint Grid -->
+                <div class="absolute inset-0 opacity-45 dark:opacity-25 pointer-events-none"
+                  style="background-image: linear-gradient(to right, rgba(100,116,139,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(100,116,139,0.22) 1px, transparent 1px); background-size: 18px 18px;"></div>
+
+                <div class="artwork-zoom w-full h-full grid grid-cols-12 gap-3 items-stretch relative z-10">
+                  <!-- Left: 3D Isometric Revit Building Massing View -->
+                  <div class="col-span-7 rounded-xl bg-white/95 dark:bg-[#0F172A]/95 border border-slate-300/90 dark:border-white/15 p-3 shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="px-2 py-0.5 rounded font-mono text-[8px] font-bold uppercase tracking-wider text-white" style="background-color: var(--accent);">REVIT 3D VIEW</span>
+                      <span class="font-mono text-[8px] text-slate-500 dark:text-slate-400">SCALE 1:100</span>
+                    </div>
+
+                    <!-- Isometric 3D Architectural SVG Model -->
+                    <div class="my-auto flex items-center justify-center py-0.5">
+                      <svg class="w-full h-24 sm:h-28" viewBox="0 0 220 130" fill="none">
+                        <!-- Ground Slab Shadow -->
+                        <polygon points="110,122 30,84 110,46 190,84" fill="currentColor" class="text-slate-300/60 dark:text-slate-800/80"/>
+                        <!-- Lower Volume Left Wall -->
+                        <polygon points="44,82 110,113 110,77 44,46" fill="#CBD5E1" class="dark:fill-slate-700" stroke="#475569" stroke-width="1.2"/>
+                        <!-- Lower Volume Right Wall -->
+                        <polygon points="110,113 176,82 176,46 110,77" fill="#94A3B8" class="dark:fill-slate-800" stroke="#475569" stroke-width="1.2"/>
+                        <!-- Upper Cantilever Volume Left -->
+                        <polygon points="56,48 116,76 116,44 56,16" fill="#F8FAFC" class="dark:fill-slate-600" stroke="#334155" stroke-width="1.2"/>
+                        <!-- Upper Cantilever Volume Right -->
+                        <polygon points="116,76 168,51 168,19 116,44" fill="#E2E8F0" class="dark:fill-slate-700" stroke="#334155" stroke-width="1.2"/>
+                        <!-- Flat Roof Deck -->
+                        <polygon points="116,12 56,16 116,44 168,19" fill="#FFFFFF" class="dark:fill-slate-500" stroke="#334155" stroke-width="1.2"/>
+                        <!-- Curtain Wall Glazing Accent -->
+                        <polygon points="122,47 161,28 161,48 122,67" fill="var(--accent)" fill-opacity="0.32" stroke="var(--accent)" stroke-width="1.2"/>
+                        <polygon points="65,45 103,63 103,71 65,53" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" stroke-width="1.1"/>
+                        <!-- Datum Level Callout Line -->
+                        <line x1="20" y1="44" x2="54" y2="44" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2.5 2"/>
+                        <circle cx="20" cy="44" r="2.5" fill="var(--accent)"/>
+                      </svg>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-1 border-t border-slate-200 dark:border-white/10 font-mono text-[8px] text-slate-600 dark:text-slate-300">
+                      <span>LEVEL 02 (+3,600)</span>
+                      <span class="font-bold" style="color: var(--accent);">12,400 mm</span>
+                    </div>
+                  </div>
+
+                  <!-- Right: Annotated BIM Floor Plan & Section Callout -->
+                  <div class="col-span-5 rounded-xl bg-white/95 dark:bg-[#0F172A]/95 border border-slate-300/90 dark:border-white/15 p-3 shadow-xl flex flex-col justify-between">
+                    <div class="flex items-center justify-between font-mono text-[8px]">
+                      <span class="font-bold text-slate-800 dark:text-slate-200">PLAN A-101</span>
+                      <span class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-300">BIM</span>
+                    </div>
+
+                    <!-- Mini Architectural Floor Plan Schematic -->
+                    <div class="my-auto py-1 flex items-center justify-center">
+                      <svg class="w-full h-20" viewBox="0 0 120 90" fill="none">
+                        <!-- Outer Structural Walls -->
+                        <rect x="14" y="12" width="92" height="64" stroke="#334155" class="dark:stroke-slate-300" stroke-width="2.2"/>
+                        <!-- Interior Partitions -->
+                        <line x1="58" y1="12" x2="58" y2="52" stroke="#475569" class="dark:stroke-slate-400" stroke-width="1.4"/>
+                        <line x1="14" y1="52" x2="82" y2="52" stroke="#475569" class="dark:stroke-slate-400" stroke-width="1.4"/>
+                        <!-- Door Swing Arc -->
+                        <path d="M58 52 A12 12 0 0 1 70 40" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2 1.5"/>
+                        <!-- Section Cut Line A-A -->
+                        <line x1="6" y1="34" x2="114" y2="34" stroke="var(--accent)" stroke-width="1.3"/>
+                        <circle cx="8" cy="34" r="4" fill="var(--accent)"/>
+                        <circle cx="112" cy="34" r="4" fill="var(--accent)"/>
+                        <!-- Dimension Ticks -->
+                        <line x1="14" y1="83" x2="106" y2="83" stroke="#64748B" stroke-width="0.9"/>
+                        <line x1="14" y1="80" x2="14" y2="86" stroke="#64748B" stroke-width="0.9"/>
+                        <line x1="106" y1="80" x2="106" y2="86" stroke="#64748B" stroke-width="0.9"/>
+                      </svg>
+                    </div>
+
+                    <div class="space-y-1 pt-1 border-t border-slate-200 dark:border-white/10 font-mono text-[8px]">
+                      <div class="flex items-center justify-between text-slate-600 dark:text-slate-300">
+                        <span>SECTION</span>
+                        <strong style="color: var(--accent);">A-A CUT</strong>
+                      </div>
+                      <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
+                        <span>SHEETS</span>
+                        <span>PDF / RVT</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+
+          case 'bull-exchange':
+            return `
+              <div class="w-full h-full bg-gradient-to-br from-[#070B14] via-[#0E1726] to-[#060911] relative flex items-center justify-center p-4 sm:p-5 overflow-hidden select-none">
+                <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full blur-2xl opacity-35" style="background: radial-gradient(circle, #F59E0B, var(--accent));"></div>
+                <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full blur-2xl opacity-25" style="background: var(--accent);"></div>
+
+                <div class="artwork-zoom w-full h-full grid grid-cols-12 gap-3 items-center relative z-10">
+                  <!-- Main Promotional Flyer Sheet -->
+                  <div class="col-span-7 h-full rounded-xl bg-gradient-to-b from-[#131C2E] to-[#0B111E] border border-white/15 p-3.5 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex items-center justify-between">
+                      <span class="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-amber-300 font-mono text-[9px] font-bold tracking-wider">LIVE RATES</span>
+                      <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
+                    </div>
+                    <div class="my-auto pt-1">
+                      <div class="font-display text-white font-extrabold text-sm sm:text-base leading-tight tracking-tight">
+                        BULL <span class="text-amber-400">EXCHANGE</span>
+                      </div>
+                      <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">Fast, Reliable Currency &amp; Crypto Rates</p>
+                    </div>
+                    <div class="space-y-1.5 pt-1">
+                      <div class="flex items-center justify-between px-2 py-1 rounded bg-white/5 border border-white/10 font-mono text-[9px]">
+                        <span class="text-slate-300">USDT / NGN</span>
+                        <span class="text-emerald-400 font-bold">₦1,585.00 ▲</span>
+                      </div>
+                      <div class="flex items-center justify-between px-2 py-1 rounded bg-white/5 border border-white/10 font-mono text-[9px]">
+                        <span class="text-slate-300">USD / NGN</span>
+                        <span class="text-amber-300 font-bold">₦1,570.00 ▲</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Secondary Promo Card & CTA Badge -->
+                  <div class="col-span-5 h-full flex flex-col justify-between gap-2.5">
+                    <div class="flex-1 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 p-3 shadow-xl flex flex-col justify-between">
+                      <div class="font-mono text-[8px] font-extrabold uppercase tracking-widest opacity-80">INSTANT PAYOUT</div>
+                      <div>
+                        <div class="font-display font-extrabold text-xs sm:text-sm leading-tight">Zero Delay Transfers</div>
+                        <div class="text-[9px] font-semibold opacity-85 mt-0.5">24/7 Desk Support</div>
+                      </div>
+                      <span class="inline-block w-fit px-2 py-0.5 rounded bg-slate-950 text-white font-mono text-[8px] font-bold">TRADE NOW &rarr;</span>
+                    </div>
+                    <div class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 flex items-center justify-between font-mono text-[8px] text-slate-300">
+                      <span>IG • WA FLYER</span>
+                      <span style="color: var(--accent);">1080×1350</span>
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+
+          case 'ai-inbox':
+            return `
+              <div class="w-full h-full bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0B1120] relative flex items-center justify-center p-4 sm:p-5 overflow-hidden select-none">
+                <!-- Realistic App Window Mockup -->
+                <div class="artwork-zoom w-full h-full rounded-xl bg-[#111827] border border-white/15 shadow-2xl flex flex-col overflow-hidden">
+                  <!-- Window Top Bar -->
+                  <div class="px-3 py-2 bg-white/5 border-b border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                      <span class="ml-2 font-mono text-[9px] text-slate-400">Gmail Triage • Auto-Reply Pipeline</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full font-mono text-[8px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ACTIVE</span>
+                  </div>
+
+                  <!-- Email Thread + AI Draft Split -->
+                  <div class="flex-1 p-3 grid grid-cols-12 gap-2.5 items-stretch">
+                    <!-- Incoming Thread -->
+                    <div class="col-span-6 rounded-lg bg-white/[0.04] border border-white/10 p-2.5 flex flex-col justify-between">
+                      <div>
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="font-sans text-[10px] font-semibold text-white truncate">Client Inquiry</span>
+                          <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono text-[8px]">PRICING</span>
+                        </div>
+                        <p class="text-[9px] text-slate-300 mt-1.5 leading-snug line-clamp-3">
+                          "Hi, what are your rates and turnaround time for a full promo flyer pack?"
+                        </p>
+                      </div>
+                      <div class="font-mono text-[8px] text-slate-400 pt-1 border-t border-white/10">Intent detected in 0.8s</div>
+                    </div>
+
+                    <!-- Auto-Drafted Reply -->
+                    <div class="col-span-6 rounded-lg p-2.5 flex flex-col justify-between border" style="background-color: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.35);">
+                      <div>
+                        <div class="flex items-center justify-between">
+                          <span class="font-mono text-[8px] font-bold uppercase" style="color: var(--accent);">AI Draft Ready</span>
+                          <span class="text-[9px] text-emerald-300">&#10003;</span>
+                        </div>
+                        <p class="text-[9px] text-slate-200 mt-1.5 leading-snug line-clamp-3">
+                          "Thanks for reaching out! Our flyer packages start at..."
+                        </p>
+                      </div>
+                      <div class="flex items-center justify-between pt-1">
+                        <span class="px-2 py-0.5 rounded text-[8px] font-mono font-bold text-slate-950" style="background-color: var(--accent);">Auto-Sent</span>
+                        <span class="font-mono text-[8px] text-slate-400">Gmail API</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+
+          case 'civic-suite':
+            return `
+              <div class="w-full h-full bg-gradient-to-br from-[#E7E5E4] via-[#F5F5F4] to-[#D6D3D1] dark:from-[#18181B] dark:via-[#27272A] dark:to-[#18181B] relative flex items-center justify-center p-4 sm:p-5 overflow-hidden select-none">
+                <div class="artwork-zoom w-full h-full grid grid-cols-12 gap-3 items-center">
+                  <!-- Main Civic Print Poster -->
+                  <div class="col-span-7 h-full rounded-xl bg-white text-slate-900 border border-slate-300 p-3.5 shadow-xl flex flex-col justify-between">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full flex items-center justify-center text-white font-display font-extrabold text-[9px] shrink-0" style="background-color: #065F46;">
+                        AK
+                      </div>
+                      <div>
+                        <div class="font-display font-extrabold text-[10px] tracking-tight text-slate-900 leading-none">AGBOYI-KETU LCDA</div>
+                        <div class="font-mono text-[8px] text-emerald-700 font-semibold mt-0.5">OFFICIAL EVENT NOTICE</div>
+                      </div>
+                    </div>
+
+                    <div class="my-auto py-1">
+                      <div class="font-display font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">
+                        Staff &amp; Community Outreach Program
+                      </div>
+                      <p class="text-[9px] text-slate-600 mt-1 leading-snug">
+                        Public briefing, healthcare access &amp; civic updates.
+                      </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5 pt-1.5 border-t border-slate-200 font-mono text-[8px]">
+                      <div class="bg-slate-100 rounded px-1.5 py-1">
+                        <span class="text-slate-500 block">DATE</span>
+                        <strong class="text-slate-900">SAT • 10:00 AM</strong>
+                      </div>
+                      <div class="bg-emerald-50 rounded px-1.5 py-1">
+                        <span class="text-emerald-700 block">VENUE</span>
+                        <strong class="text-slate-900">SECRETARIAT</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Print Spec & Badge Card -->
+                  <div class="col-span-5 h-full rounded-xl bg-[#064E3B] text-white p-3 shadow-xl flex flex-col justify-between">
+                    <span class="px-2 py-0.5 rounded bg-white/15 font-mono text-[8px] w-fit">A4 / A5 PRINT</span>
+                    <div>
+                      <div class="font-display font-bold text-xs leading-snug">Clean Grid &amp; Bleed Ready</div>
+                      <p class="text-[9px] text-emerald-100/80 mt-1">300 DPI CMYK + WhatsApp Social Kit</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+
+          case 'ecommerce-ux':
+            return `
+              <div class="w-full h-full bg-gradient-to-br from-[#F8FAFC] via-[#EEF2FF] to-[#E2E8F0] dark:from-[#0F172A] dark:via-[#1E1B4B] dark:to-[#0F172A] relative flex items-center justify-center p-4 sm:p-5 overflow-hidden select-none">
+                <!-- E-Commerce Storefront Browser Card -->
+                <div class="artwork-zoom w-full h-full rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/15 shadow-xl p-3.5 flex flex-col justify-between">
+                  <!-- Store Header -->
+                  <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-2">
+                    <span class="font-display font-extrabold text-xs tracking-tight text-slate-900 dark:text-white">ATELIER<span style="color: var(--accent);">.</span>SHOP</span>
+                    <div class="flex items-center gap-2 font-mono text-[8px] text-slate-500 dark:text-slate-400">
+                      <span>New</span>
+                      <span>Catalog</span>
+                      <span class="px-1.5 py-0.5 rounded bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold">Bag (1)</span>
+                    </div>
+                  </div>
+
+                  <!-- Hero Product Showcase -->
+                  <div class="grid grid-cols-12 gap-3 items-center my-auto py-1">
+                    <div class="col-span-5 aspect-square rounded-lg bg-gradient-to-br from-amber-100 to-orange-200 dark:from-slate-800 dark:to-slate-700 flex flex-col items-center justify-center p-2 relative">
+                      <div class="w-10 h-12 rounded-md bg-slate-900 dark:bg-amber-400 shadow-md"></div>
+                      <span class="mt-1.5 font-mono text-[7px] uppercase tracking-wider text-slate-700 dark:text-slate-200">Studio Edition</span>
+                    </div>
+                    <div class="col-span-7 space-y-1.5">
+                      <div class="flex items-center justify-between">
+                        <span class="font-display font-bold text-xs text-slate-900 dark:text-white">Everyday Carry Pack</span>
+                        <span class="font-mono text-xs font-extrabold" style="color: var(--accent);">$68</span>
+                      </div>
+                      <p class="text-[9px] text-slate-500 dark:text-slate-400 leading-tight">Water-resistant canvas • Fast express delivery</p>
+                      <div class="flex items-center gap-1.5 pt-0.5">
+                        <span class="w-3 h-3 rounded-full bg-slate-900 ring-1 ring-offset-1 ring-slate-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-600"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-700"></span>
+                      </div>
+                      <div class="pt-0.5">
+                        <span class="inline-block w-full text-center py-1 rounded-md text-[9px] font-semibold text-white shadow-sm" style="background-color: var(--accent);">
+                          Add to Cart &bull; Fast Checkout
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Trust Strip -->
+                  <div class="flex items-center justify-between pt-1.5 border-t border-slate-200 dark:border-white/10 font-mono text-[8px] text-slate-500 dark:text-slate-400">
+                    <span>&#10003; Mobile Optimized</span>
+                    <span>&#10003; SSL Secure</span>
+                    <span>&#10003; 1-Tap Pay</span>
+                  </div>
+                </div>
+              </div>`;
+
+          case 'cinematic-edits': {
+            const sliderAttr = interactiveSlider ? 'data-grade-slider="true"' : '';
+            return `
+              <div ${sliderAttr} class="grade-showcase w-full h-full relative overflow-hidden select-none bg-neutral-950">
+                <!-- AFTER: Warm 4K Graded Scene -->
+                <div class="absolute inset-0 bg-gradient-to-br from-[#291711] via-[#7C2D12] to-[#F59E0B] flex items-center justify-center">
+                  <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 68% 32%, #FDE68A, transparent 60%);"></div>
+                  <!-- Stylized Cinematic Subject & Framing -->
+                  <svg class="w-full h-full" viewBox="0 0 360 225" fill="none">
+                    <circle cx="235" cy="68" r="46" fill="#FBBF24" fill-opacity="0.35"/>
+                    <path d="M90 225 C95 162, 145 145, 180 145 C215 145, 265 162, 270 225 Z" fill="#1C1917"/>
+                    <circle cx="180" cy="102" r="34" fill="#FDBA74"/>
+                    <path d="M148 94 C150 66, 210 66, 212 94 C205 80, 155 80, 148 94 Z" fill="#1C1917"/>
+                  </svg>
+                  <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm text-amber-300 font-mono text-[9px] font-bold border border-amber-400/30">
+                    AFTER • 4K LUT
+                  </span>
+                </div>
+
+                <!-- BEFORE: Flat LOG Raw Footage (Clipped by Slider Position) -->
+                <div class="grade-before-layer absolute inset-0 bg-gradient-to-br from-[#475569] via-[#64748B] to-[#94A3B8]" style="clip-path: inset(0 48% 0 0);">
+                  <svg class="w-full h-full" viewBox="0 0 360 225" fill="none">
+                    <circle cx="235" cy="68" r="46" fill="#CBD5E1" fill-opacity="0.3"/>
+                    <path d="M90 225 C95 162, 145 145, 180 145 C215 145, 265 162, 270 225 Z" fill="#475569"/>
+                    <circle cx="180" cy="102" r="34" fill="#CBD5E1"/>
+                    <path d="M148 94 C150 66, 210 66, 212 94 C205 80, 155 80, 148 94 Z" fill="#334155"/>
+                  </svg>
+                  <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/55 backdrop-blur-sm text-slate-200 font-mono text-[9px] font-semibold">
+                    BEFORE • RAW LOG
+                  </span>
+                </div>
+
+                <!-- Vertical Split Handle -->
+                <div class="grade-handle absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.8)] pointer-events-none" style="left: 52%;">
+                  <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white text-slate-900 shadow-lg flex items-center justify-center font-mono text-[10px] font-extrabold">
+                    &harr;
+                  </div>
+                </div>
+
+                <!-- Bottom CapCut Timeline Strip -->
+                <div class="absolute bottom-2.5 left-3 right-3 px-2.5 py-1.5 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 flex items-center justify-between gap-2 pointer-events-none">
+                  <span class="font-mono text-[8px] text-white">00:14:08</span>
+                  <div class="flex-1 flex items-center gap-1">
+                    <span class="h-1.5 flex-1 rounded-full" style="background-color: var(--accent);"></span>
+                    <span class="h-1.5 w-10 rounded-full bg-amber-400"></span>
+                    <span class="h-1.5 w-8 rounded-full bg-white/30"></span>
+                  </div>
+                  <span class="font-mono text-[8px] text-slate-300">DRAG SLIDER</span>
+                </div>
+              </div>`;
+          }
+
+          case 'dev-tooling':
+          default:
+            return `
+              <div class="w-full h-full bg-gradient-to-br from-[#090D16] via-[#111827] to-[#0B1120] relative flex items-center justify-center p-4 sm:p-5 overflow-hidden select-none">
+                <div class="artwork-zoom w-full h-full rounded-xl bg-[#0F172A] border border-white/15 shadow-2xl flex flex-col overflow-hidden">
+                  <!-- Top Tool Tabs -->
+                  <div class="px-3 py-2 bg-white/[0.04] border-b border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-2 font-mono text-[9px]">
+                      <span class="px-2 py-0.5 rounded text-slate-950 font-bold" style="background-color: var(--accent);">Tokens.json</span>
+                      <span class="text-slate-400">Preview.html</span>
+                    </div>
+                    <span class="font-mono text-[8px] text-slate-400">v2.4 LIVE</span>
+                  </div>
+
+                  <!-- Split Tokens + Live Component Canvas -->
+                  <div class="flex-1 p-3 grid grid-cols-12 gap-2.5">
+                    <div class="col-span-6 rounded-lg bg-black/40 border border-white/10 p-2.5 font-mono text-[8.5px] leading-relaxed text-slate-300 flex flex-col justify-between">
+                      <div>
+                        <div class="text-slate-500">// Design System</div>
+                        <div><span class="text-sky-400">radius</span>: <span class="text-amber-300">"12px"</span>,</div>
+                        <div><span class="text-sky-400">accent</span>: <span style="color: var(--accent);">"active"</span>,</div>
+                        <div><span class="text-sky-400">grid</span>: <span class="text-emerald-300">"12-col"</span></div>
+                      </div>
+                      <div class="text-[8px] text-emerald-400">&#10003; Built in 42ms</div>
+                    </div>
+
+                    <div class="col-span-6 rounded-lg bg-white/[0.04] border border-white/10 p-2.5 flex flex-col justify-between">
+                      <div class="font-display font-bold text-[10px] text-white">Live UI Card</div>
+                      <div class="flex gap-1.5 my-auto">
+                        <span class="h-5 flex-1 rounded bg-white/10"></span>
+                        <span class="h-5 flex-1 rounded" style="background-color: var(--accent);"></span>
+                      </div>
+                      <div class="px-2 py-1 rounded bg-white/10 text-center font-mono text-[8px] text-white">
+                        Export Clean Code
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+        }
+      }
+
+      /* Interactive Before/After Slider Helper */
+      function bindGradeSliders(container) {
+        container.querySelectorAll('[data-grade-slider="true"]').forEach(slider => {
+          const beforeLayer = slider.querySelector('.grade-before-layer');
+          const handle = slider.querySelector('.grade-handle');
+          if (!beforeLayer || !handle) return;
+
+          function updatePosition(clientX) {
+            const rect = slider.getBoundingClientRect();
+            const pct = Math.max(8, Math.min(92, ((clientX - rect.left) / rect.width) * 100));
+            beforeLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+            handle.style.left = `${pct}%`;
+          }
+
+          slider.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            updatePosition(e.clientX);
+            const onMove = (ev) => updatePosition(ev.clientX);
+            const onUp = () => {
+              window.removeEventListener('pointermove', onMove);
+              window.removeEventListener('pointerup', onUp);
+            };
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', onUp);
+          });
+
+          slider.addEventListener('click', (e) => {
+            e.stopPropagation();
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------------------
+         2. CURATED 6 HUMAN-WRITTEN PROJECTS DATA + SAVED CUSTOM IMAGES
+         --------------------------------------------------------------------- */
+      let projectsData = [
+        {
+          id: 'proj-revit',
+          title: '3D Architectural & BIM Modeling (Revit)',
+          category: 'Design & Visuals',
+          year: '2026',
+          artKey: 'revit-bim',
+          customImage: '',
+          summary: 'Clean floor plans, structural sections, and 3D exterior massing models built in Autodesk Revit for residential and commercial concepts.',
+          tools: ['Autodesk Revit', '3D BIM', 'Floor Plans & Renders'],
+          brief: 'Residential and commercial concept layouts needed clear spatial planning, accurate room dimensions, and easy-to-read 3D exterior views before moving toward detailed construction drawings.',
+          whatIDid: 'I set up structured grid lines and datum levels in Autodesk Revit, configured parametric wall, door, and window families, and organized annotated floor plans, Section A-A cuts, elevations, and clean 3D perspective sheets.',
+          result: 'Produced coordinated BIM models and crisp PDF drawing sets where floor plans, sections, and 3D exterior views stay automatically synced whenever dimensions change.'
+        },
+        {
+          id: 'proj-1',
+          title: 'Bull Exchange Flyers',
+          category: 'Design & Visuals',
+          year: '2026',
+          artKey: 'bull-exchange',
+          customImage: '',
+          summary: 'Bold promotional flyers and social graphics created to make exchange rates and offers easy to read at a glance.',
+          tools: ['Figma', 'Graphic Design'],
+          brief: 'Bull Exchange needed daily rate graphics and promotional flyers that stood out on crowded WhatsApp and Instagram feeds without looking noisy or hard to trust.',
+          whatIDid: 'I cleaned up the layout structure, paired bold readable numbers with high-contrast backgrounds, and built reusable templates in Figma so new offers could be updated in minutes.',
+          result: 'Rates and key offers became readable in under two seconds on mobile screens, and weekly promo posts stayed consistent across every channel.'
+        },
+        {
+          id: 'proj-2',
+          title: 'Gmail Auto-Reply Workflow',
+          category: 'Web & Automation',
+          year: '2026',
+          artKey: 'ai-inbox',
+          customImage: '',
+          summary: 'An automated AI workflow that reads incoming messages, understands what the sender is asking, and drafts or sends helpful replies automatically.',
+          tools: ['AI Workflows', 'Automation', 'APIs'],
+          brief: 'Repetitive customer emails were eating up hours every week—most messages asked the same handful of questions about pricing, availability, and next steps.',
+          whatIDid: 'I wired up an automated workflow connected to Gmail that reads incoming messages, figures out what the person is asking, and either drafts a clear, polite reply for review or sends an immediate response.',
+          result: 'Cut down manual inbox sorting significantly and made sure senders got fast, accurate answers instead of waiting hours for a reply.'
+        },
+        {
+          id: 'proj-3',
+          title: 'Agboyi Local Government Flyers',
+          category: 'Design & Visuals',
+          year: '2026',
+          artKey: 'civic-suite',
+          customImage: '',
+          summary: 'Custom event and staff flyers designed with clean typography, strong visual hierarchy, and print-ready layouts.',
+          tools: ['Print Design', 'Typography', 'Layout'],
+          brief: 'Local events and staff announcements needed printed and digital flyers that organized dates, venues, and official details clearly for everyone attending.',
+          whatIDid: 'I structured the information into clean sections with strong typography, balanced margins, and proper bleed settings so the files looked just as sharp off the printer as they did on phones.',
+          result: 'Delivered clean, print-ready flyers on schedule that made event schedules easy to scan and cut down on follow-up questions.'
+        },
+        {
+          id: 'proj-4',
+          title: 'Online Storefront & Product Pages',
+          category: 'Web & Automation',
+          year: '2026',
+          artKey: 'ecommerce-ux',
+          customImage: '',
+          summary: 'A fast, mobile-friendly e-commerce store set up on Shopify with clean product pages and a smooth checkout flow.',
+          tools: ['Shopify', 'Web Design', 'UX'],
+          brief: 'The goal was to launch an online store where shoppers on phones could browse items easily, see clear product photos and pricing, and check out without confusion.',
+          whatIDid: 'I organized the product collections, tightened up the product page layout so key details sat above the fold, and simplified the cart and checkout steps for mobile visitors.',
+          result: 'A clean, dependable storefront that loads quickly on mobile data and takes customers from browsing to checkout in just a few taps.'
+        },
+        {
+          id: 'proj-5',
+          title: '4K Photo Retouching & Video Edits',
+          category: 'Design & Visuals',
+          year: '2026',
+          artKey: 'cinematic-edits',
+          customImage: '',
+          summary: 'High-contrast 4K photo transformations, color grading, and crisp short-form video edits crafted for social and brand storytelling.',
+          tools: ['CapCut', 'Figma', 'Color Grading'],
+          brief: 'Raw photos and phone clips often looked flat or unevenly lit, making them easy to scroll past on social media.',
+          whatIDid: 'I retouched and color-graded the photos in 4K for richer contrast and natural skin tones, and edited short-form clips in CapCut with tight pacing and clean on-screen captions.',
+          result: 'Turned everyday raw footage and photos into polished, eye-catching posts ready for Instagram, TikTok, and brand promos.'
+        },
+        {
+          id: 'proj-6',
+          title: 'Web Tools & Prototypes',
+          category: 'Web & Automation',
+          year: '2026',
+          artKey: 'dev-tooling',
+          customImage: '',
+          summary: 'Practical browser utilities, interactive prototypes, and open-source experiments built to speed up everyday creative work.',
+          tools: ['HTML/CSS/JS', 'GitHub', 'Figma'],
+          brief: 'Small repetitive tasks—like testing layout ideas, formatting text, or previewing color palettes—often meant jumping between slow, cluttered websites.',
+          whatIDid: 'I designed interactive mockups in Figma and coded lightweight, single-page browser tools using HTML, CSS, and JavaScript, keeping everything organized on GitHub.',
+          result: 'A handy set of fast, zero-fluff tools I use every week to test ideas quickly and keep creative projects moving.'
+        }
+      ];
+
+      // Restore any custom uploaded images or added projects from localStorage
+      try {
+        const savedProjects = JSON.parse(localStorage.getItem('adems_portfolio_projects_v3'));
+        if (Array.isArray(savedProjects) && savedProjects.length) {
+          projectsData = savedProjects;
+        }
+      } catch (e) {}
+
+      function persistProjects() {
+        try {
+          localStorage.setItem('adems_portfolio_projects_v3', JSON.stringify(projectsData));
+        } catch (e) {
+          showToast('Image saved for this session (storage limit reached)');
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         3. THEME (LIGHT / DARK) & DYNAMIC ACCENT SWATCH CONTROLS
+         --------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+
+      function setThemeMode(mode) {
+        if (mode === 'dark') {
+          htmlEl.classList.add('dark');
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        } else {
+          htmlEl.classList.remove('dark');
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        }
+        localStorage.setItem('adems_studio_theme', mode);
+      }
+
+      setThemeMode(localStorage.getItem('adems_studio_theme') || 'light');
+
+      themeToggleBtn.addEventListener('click', () => {
+        const next = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+        setThemeMode(next);
+      });
+
+      // Dynamic Accent Swatches
+      const swatchBtns = document.querySelectorAll('.swatch-btn');
+      function applyAccent(hex, softRgba) {
+        document.documentElement.style.setProperty('--accent', hex);
+        document.documentElement.style.setProperty('--accent-soft', softRgba);
+        swatchBtns.forEach(btn => {
+          btn.classList.toggle('active-swatch', btn.getAttribute('data-accent') === hex);
+        });
+        localStorage.setItem('adems_studio_accent', JSON.stringify({ hex, softRgba }));
+      }
+
+      try {
+        const savedAccent = JSON.parse(localStorage.getItem('adems_studio_accent'));
+        if (savedAccent && savedAccent.hex) {
+          applyAccent(savedAccent.hex, savedAccent.softRgba);
+        }
+      } catch (e) {}
+
+      swatchBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyAccent(btn.getAttribute('data-accent'), btn.getAttribute('data-accent-soft'));
+        });
+      });
+
+      /* ---------------------------------------------------------------------
+         4. MOBILE MENU & TOAST HELPER
+         --------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenuPanel = document.getElementById('mobileMenuPanel');
+      mobileMenuBtn.addEventListener('click', () => mobileMenuPanel.classList.toggle('hidden'));
+      mobileMenuPanel.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenuPanel.classList.add('hidden'));
+      });
+
+      const toastBanner = document.getElementById('toastBanner');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('translate-y-16', 'opacity-0');
+        toastBanner.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.add('translate-y-16', 'opacity-0');
+          toastBanner.classList.remove('translate-y-0', 'opacity-100');
+        }, 2500);
+      }
+
+      /* ---------------------------------------------------------------------
+         5. FILTERABLE PORTFOLIO GRID & CASE STUDY MODAL
+         --------------------------------------------------------------------- */
+      const CATEGORIES = ['All', 'Design & Visuals', 'Web & Automation'];
+      let activeCategory = 'All';
+
+      const filterTabsEl = document.getElementById('filterTabs');
+      const projectsGridEl = document.getElementById('projectsGrid');
+
+      function getCategoryCount(cat) {
+        if (cat === 'All') return projectsData.length;
+        return projectsData.filter(p => p.category === cat).length;
+      }
+
+      function renderFilterTabs() {
+        filterTabsEl.innerHTML = CATEGORIES.map(cat => {
+          const isActive = activeCategory === cat;
+          const count = getCategoryCount(cat);
+          return `
+            <button type="button" data-cat="${cat}"
+              class="filter-tab-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all cursor-pointer flex items-center gap-2 ${
+                isActive
+                  ? 'accent-bg shadow-sm'
+                  : 'border studio-border studio-surface studio-muted-text hover:text-[var(--fg)]'
+              }">
+              <span>${cat}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] ${
+                isActive ? 'bg-black/20 text-white' : 'studio-muted-surface'
+              }">${count}</span>
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.filter-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-cat');
+            renderFilterTabs();
+            renderProjectsGrid();
+          });
+        });
+      }
+
+      function renderProjectsGrid() {
+        const filtered = activeCategory === 'All'
+          ? projectsData
+          : projectsData.filter(p => p.category === activeCategory);
+
+        projectsGridEl.innerHTML = filtered.map(proj => `
+          <article data-project-id="${proj.id}"
+            class="project-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group">
+            <div>
+              <!-- 16:10 Art-Directed Preview or Custom Uploaded Image -->
+              <div class="aspect-[16/10] w-full border-b studio-border overflow-hidden">
+                ${renderProjectArtwork(proj, true)}
+              </div>
+
+              <div class="p-6 space-y-3">
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                  <span class="px-2.5 py-0.5 rounded-full accent-pill font-semibold">${proj.category}</span>
+                  <span class="studio-muted-text">${proj.year}</span>
+                </div>
+
+                <h3 class="font-display text-lg font-bold tracking-tight leading-snug group-hover:accent-text transition-colors">
+                  ${proj.title}
+                </h3>
+
+                <p class="text-sm studio-muted-text leading-relaxed">
+                  ${proj.summary}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 space-y-4">
+              <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                ${proj.tools.map(t => `
+                  <span class="px-2.5 py-1 rounded-lg studio-muted-surface border studio-border studio-muted-text">${t}</span>
+                `).join('')}
+              </div>
+
+              <div class="pt-3 border-t studio-border flex items-center justify-between text-xs font-semibold">
+                <span class="group-hover:accent-text transition-colors">Read Case Study</span>
+                <span class="font-mono group-hover:translate-x-1 transition-transform">&rarr;</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.project-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const proj = projectsData.find(p => p.id === card.getAttribute('data-project-id'));
+            if (proj) openCaseStudyModal(proj);
+          });
+        });
+
+        bindGradeSliders(projectsGridEl);
+      }
+
+      // Case Study Modal Logic & Live Image Swap
+      const caseStudyModal = document.getElementById('caseStudyModal');
+      const closeCaseStudyBtn = document.getElementById('closeCaseStudyBtn');
+      const modalArtworkBanner = document.getElementById('modalArtworkBanner');
+      const modalImageUploadInput = document.getElementById('modalImageUploadInput');
+      const toggleModalUrlInputBtn = document.getElementById('toggleModalUrlInputBtn');
+      const modalUrlRow = document.getElementById('modalUrlRow');
+      const modalImageUrlField = document.getElementById('modalImageUrlField');
+      const applyModalUrlBtn = document.getElementById('applyModalUrlBtn');
+      const resetModalImageBtn = document.getElementById('resetModalImageBtn');
+      let currentModalProject = null;
+
+      function refreshModalBanner() {
+        if (!currentModalProject) return;
+        modalArtworkBanner.innerHTML = renderProjectArtwork(currentModalProject, true);
+        bindGradeSliders(modalArtworkBanner);
+        resetModalImageBtn.classList.toggle('hidden', !currentModalProject.customImage);
+      }
+
+      function openCaseStudyModal(proj) {
+        currentModalProject = proj;
+        modalUrlRow.classList.add('hidden');
+        modalImageUrlField.value = proj.customImage && proj.customImage.startsWith('http') ? proj.customImage : '';
+        refreshModalBanner();
+        document.getElementById('modalCategory').textContent = proj.category;
+        document.getElementById('modalYear').textContent = proj.year;
+        document.getElementById('modalTitle').textContent = proj.title;
+        document.getElementById('modalBrief').textContent = proj.brief;
+        document.getElementById('modalWhatIDid').textContent = proj.whatIDid;
+        document.getElementById('modalResult').textContent = proj.result;
+
+        document.getElementById('modalTools').innerHTML = proj.tools.map(t => `
+          <span class="px-2.5 py-1 rounded-lg studio-muted-surface border studio-border">${t}</span>
+        `).join('');
+
+        caseStudyModal.classList.remove('hidden');
+        caseStudyModal.classList.add('flex');
+      }
+
+      modalImageUploadInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !currentModalProject) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          currentModalProject.customImage = ev.target.result;
+          persistProjects();
+          refreshModalBanner();
+          renderProjectsGrid();
+          showToast('Project image updated');
+        };
+        reader.readAsDataURL(file);
+        modalImageUploadInput.value = '';
+      });
+
+      toggleModalUrlInputBtn.addEventListener('click', () => {
+        modalUrlRow.classList.toggle('hidden');
+      });
+
+      applyModalUrlBtn.addEventListener('click', () => {
+        const url = modalImageUrlField.value.trim();
+        if (!url || !currentModalProject) return;
+        currentModalProject.customImage = url;
+        persistProjects();
+        refreshModalBanner();
+        renderProjectsGrid();
+        modalUrlRow.classList.add('hidden');
+        showToast('Project image URL applied');
+      });
+
+      resetModalImageBtn.addEventListener('click', () => {
+        if (!currentModalProject) return;
+        currentModalProject.customImage = '';
+        persistProjects();
+        refreshModalBanner();
+        renderProjectsGrid();
+        showToast('Restored default artwork');
+      });
+
+      function closeCaseStudyModal() {
+        caseStudyModal.classList.add('hidden');
+        caseStudyModal.classList.remove('flex');
+      }
+
+      closeCaseStudyBtn.addEventListener('click', closeCaseStudyModal);
+      caseStudyModal.addEventListener('click', (e) => {
+        if (e.target === caseStudyModal) closeCaseStudyModal();
+      });
+
+      document.getElementById('modalInquireBtn').addEventListener('click', () => {
+        closeCaseStudyModal();
+        const contactSection = document.getElementById('contact');
+        const msgBox = document.getElementById('projectMessage');
+        if (currentModalProject) {
+          msgBox.value = `Hi Adems, I checked out your "${currentModalProject.title}" project and wanted to ask about doing something similar.`;
+        }
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      /* ---------------------------------------------------------------------
+         6. "+ ADD PROJECT" LIVE MODAL FORM (WITH FILE UPLOAD & URL SUPPORT)
+         --------------------------------------------------------------------- */
+      const addProjectModal = document.getElementById('addProjectModal');
+      const openAddProjectBtn = document.getElementById('openAddProjectBtn');
+      const closeAddProjectBtn = document.getElementById('closeAddProjectBtn');
+      const cancelAddProjectBtn = document.getElementById('cancelAddProjectBtn');
+      const addProjectForm = document.getElementById('addProjectForm');
+      const newProjDropzone = document.getElementById('newProjDropzone');
+      const newProjFileInput = document.getElementById('newProjFileInput');
+      const newProjImageUrl = document.getElementById('newProjImageUrl');
+      const newProjPreviewWrap = document.getElementById('newProjPreviewWrap');
+      const newProjPreviewImg = document.getElementById('newProjPreviewImg');
+      const clearNewProjImgBtn = document.getElementById('clearNewProjImgBtn');
+      let pendingNewProjectImage = '';
+
+      function setNewProjPreview(src) {
+        pendingNewProjectImage = src || '';
+        if (pendingNewProjectImage) {
+          newProjPreviewImg.src = pendingNewProjectImage;
+          newProjPreviewWrap.classList.remove('hidden');
+        } else {
+          newProjPreviewImg.removeAttribute('src');
+          newProjPreviewWrap.classList.add('hidden');
+        }
+      }
+
+      function handleNewProjectFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          newProjImageUrl.value = '';
+          setNewProjPreview(ev.target.result);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      newProjFileInput.addEventListener('change', (e) => {
+        handleNewProjectFile(e.target.files && e.target.files[0]);
+      });
+
+      newProjImageUrl.addEventListener('input', () => {
+        const url = newProjImageUrl.value.trim();
+        setNewProjPreview(url);
+      });
+
+      newProjDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        newProjDropzone.style.borderColor = 'var(--accent)';
+      });
+      newProjDropzone.addEventListener('dragleave', () => {
+        newProjDropzone.style.borderColor = '';
+      });
+      newProjDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        newProjDropzone.style.borderColor = '';
+        handleNewProjectFile(e.dataTransfer && e.dataTransfer.files[0]);
+      });
+
+      clearNewProjImgBtn.addEventListener('click', () => {
+        newProjFileInput.value = '';
+        newProjImageUrl.value = '';
+        setNewProjPreview('');
+      });
+
+      function openAddProjectModal() {
+        addProjectModal.classList.remove('hidden');
+        addProjectModal.classList.add('flex');
+      }
+
+      function closeAddProjectModal() {
+        addProjectModal.classList.add('hidden');
+        addProjectModal.classList.remove('flex');
+      }
+
+      openAddProjectBtn.addEventListener('click', openAddProjectModal);
+      closeAddProjectBtn.addEventListener('click', closeAddProjectModal);
+      cancelAddProjectBtn.addEventListener('click', closeAddProjectModal);
+      addProjectModal.addEventListener('click', (e) => {
+        if (e.target === addProjectModal) closeAddProjectModal();
+      });
+
+      addProjectForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('newProjTitle').value.trim();
+        const category = document.getElementById('newProjCategory').value;
+        const year = document.getElementById('newProjYear').value.trim() || '2026';
+        const selectedArt = document.getElementById('newProjArtStyle').value;
+        const summary = document.getElementById('newProjSummary').value.trim();
+        const toolsRaw = document.getElementById('newProjTools').value.trim();
+        const tools = toolsRaw.split(',').map(s => s.trim()).filter(Boolean);
+
+        const resolvedArtKey = selectedArt !== 'auto'
+          ? selectedArt
+          : (category === 'Design & Visuals' ? 'bull-exchange' : 'dev-tooling');
+
+        const newProject = {
+          id: 'proj-' + Date.now(),
+          title,
+          category,
+          year,
+          artKey: resolvedArtKey,
+          customImage: pendingNewProjectImage,
+          summary,
+          tools: tools.length ? tools : [category],
+          brief: `The goal was to put together ${title.toLowerCase()} with clear structure and practical day-to-day usefulness.`,
+          whatIDid: summary,
+          result: 'Finished and added directly to my live portfolio grid.'
+        };
+
+        projectsData.unshift(newProject);
+        persistProjects();
+        activeCategory = 'All';
+        renderFilterTabs();
+        renderProjectsGrid();
+        addProjectForm.reset();
+        setNewProjPreview('');
+        document.getElementById('newProjYear').value = '2026';
+        document.getElementById('newProjArtStyle').value = 'auto';
+        closeAddProjectModal();
+        showToast('Project added to your grid');
+        document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      /* ---------------------------------------------------------------------
+         7. CONTACT FORM & COPY EMAIL (IFRAME-SAFE CLIPBOARD)
+         --------------------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const studioEmailText = document.getElementById('studioEmailText');
+
+      copyEmailBtn.addEventListener('click', () => {
+        const email = studioEmailText.textContent.trim();
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          copyEmailBtn.textContent = 'Copied!';
+          showToast('Email copied to clipboard');
+          setTimeout(() => { copyEmailBtn.textContent = 'Copy Email'; }, 1800);
+        } catch (err) {
+          showToast('Could not copy email');
+        }
+        document.body.removeChild(temp);
+      });
+
+      const contactForm = document.getElementById('contactForm');
+      const contactSuccessState = document.getElementById('contactSuccessState');
+      const resetContactFormBtn = document.getElementById('resetContactFormBtn');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const type = document.getElementById('projectType').value;
+        document.getElementById('confirmedSenderName').textContent = name || 'friend';
+        document.getElementById('confirmedProjectType').textContent = type;
+        contactForm.classList.add('hidden');
+        contactSuccessState.classList.remove('hidden');
+        showToast('Message sent');
+      });
+
+      resetContactFormBtn.addEventListener('click', () => {
+        contactForm.reset();
+        contactSuccessState.classList.add('hidden');
+        contactForm.classList.remove('hidden');
+      });
+
+      /* ---------------------------------------------------------------------
+         8. SCROLL REVEAL & KEYBOARD ESCAPE HANDLING
+         --------------------------------------------------------------------- */
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCaseStudyModal();
+          closeAddProjectModal();
+        }
+      });
+
+      // Initialize Portfolio Grid & Filter Tabs
+      renderFilterTabs();
+      renderProjectsGrid();
+    })();
+  </script>
+</body>
+</html>
